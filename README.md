@@ -116,3 +116,11 @@ Full-stack developer from Bangladesh and Computer Technology student. I ship pro
   <img src="./assets/stats.svg" alt="GitHub Stats" height="150" />&nbsp;
   <img src="./assets/top-langs.svg" alt="Top Languages" height="150" />
 </p>
+
+## 🤖 AI usage
+
+<p align="center">
+  <img src="./assets/ai-usage.svg" width="880" alt="AI usage on my home and office computers: total tokens, API-equivalent cost, active days, tokens per week, tool split and top models." />
+</p>
+
+<p align="center"><sub>Claude Code and Codex on my home and office computers, added up every day. Costs are API-equivalent list prices, not what I paid.</sub></p>

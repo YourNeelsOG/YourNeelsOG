@@ -40,6 +40,18 @@ jobs:
       - name: Regenerate stat cards
         run: python3 scripts/generate_cards.py
 
+      - name: Redraw AI usage card
+        # Never blocks the daily PR: on any failure the old card stays.
+        continue-on-error: true
+        run: |
+          if git fetch -q --depth=1 origin usage-data; then
+            mkdir -p "$RUNNER_TEMP/usage"
+            git archive FETCH_HEAD machines | tar -x -C "$RUNNER_TEMP/usage"
+            python3 scripts/generate_ai_usage.py "$RUNNER_TEMP/usage"
+          else
+            echo "No usage-data branch yet, skipping"
+          fi
+
       - name: Stamp today's date
         run: date -u +%F > config/last-refresh.txt
 
