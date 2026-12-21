@@ -6,8 +6,17 @@ name: Daily profile refresh
 # commits do not).
 
 on:
+  # GitHub starts scheduled runs hours late and sometimes drops one, so there are five
+  # tries a day. All fall between 00:00 and 17:59 UTC, the hours that are the same
+  # calendar day in UTC and in Bangladesh (UTC+6). The first run that merges stamps
+  # config/last-refresh.txt; the later ones see today's date and stop.
+  # Odd minutes: runs queued on the hour are the first ones GitHub drops under load.
   schedule:
-    - cron: "0 6 * * *"  # daily at 06:00 UTC (12:00 in Bangladesh)
+    - cron: "7 0 * * *"
+    - cron: "37 3 * * *"
+    - cron: "17 7 * * *"
+    - cron: "47 10 * * *"
+    - cron: "27 14 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -27,21 +36,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Skip if today's PR already merged
+        id: today
+        run: |
+          if [ "$(cat config/last-refresh.txt 2>/dev/null)" = "$(date -u +%F)" ]; then
+            echo "Already refreshed today, nothing to do"
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.today.outputs.done != 'true'
         with:
           python-version: "3.12"
 
+      # The refresh steps never block the daily PR: if one fails, the old file stays
+      # and the date stamp below still makes today's contribution.
       - name: Refresh stats from GitHub API
+        if: steps.today.outputs.done != 'true'
+        continue-on-error: true
         run: python3 scripts/fetch_stats.py
 
       - name: Regenerate terminal.svg
+        if: steps.today.outputs.done != 'true'
+        continue-on-error: true
         run: python3 scripts/generate_terminal.py
 
       - name: Regenerate stat cards
+        if: steps.today.outputs.done != 'true'
+        continue-on-error: true
         run: python3 scripts/generate_cards.py
 
       - name: Redraw AI usage card
-        # Never blocks the daily PR: on any failure the old card stays.
+        if: steps.today.outputs.done != 'true'
         continue-on-error: true
         run: |
           if git fetch -q --depth=1 origin usage-data; then
@@ -53,9 +79,11 @@ jobs:
           fi
 
       - name: Stamp today's date
+        if: steps.today.outputs.done != 'true'
         run: date -u +%F > config/last-refresh.txt
 
       - name: Open and merge the daily PR
+        if: steps.today.outputs.done != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
