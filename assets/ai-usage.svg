@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-label="AI usage since 07 Aug 2026: 8.6B tokens, $4,146 API-equivalent, 103 active days">
+<rect x="0.5" y="0.5" width="879" height="399" rx="8" fill="#0d1117" stroke="#30363d"/>
+<text x="24.0" y="38.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="15" font-weight="600" fill="#7ee787" text-anchor="start">$ ai usage --since 07-aug-2026</text>
+<text x="24.0" y="86.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="28" font-weight="700" fill="#79c0ff" text-anchor="start">8.6B</text>
+<text x="24.0" y="106.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="12" font-weight="400" fill="#8b949e" text-anchor="start">tokens</text>
+<text x="194.0" y="86.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="28" font-weight="700" fill="#79c0ff" text-anchor="start">$4,146</text>
+<text x="194.0" y="106.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="12" font-weight="400" fill="#8b949e" text-anchor="start">API-equivalent</text>
+<text x="364.0" y="86.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="28" font-weight="700" fill="#79c0ff" text-anchor="start">103</text>
+<text x="364.0" y="106.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="12" font-weight="400" fill="#8b949e" text-anchor="start">active days</text>
+<text x="24.0" y="146.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="12" font-weight="400" fill="#8b949e" text-anchor="start">tokens per week</text>
+<line x1="24" y1="360.5" x2="524" y2="360.5" stroke="#30363d"/>
+<rect x="122.2" y="338.2" width="15.2" height="21.8" rx="2" fill="#79c0ff"><title>week of 03 Aug: 187.4M</title></rect>
+<rect x="141.4" y="329.9" width="15.2" height="30.1" rx="2" fill="#79c0ff"><title>week of 10 Aug: 259.3M</title></rect>
+<rect x="160.6" y="276.1" width="15.2" height="83.9" rx="2" fill="#79c0ff"><title>week of 17 Aug: 722.4M</title></rect>
+<rect x="179.8" y="303.6" width="15.2" height="56.4" rx="2" fill="#79c0ff"><title>week of 24 Aug: 485.6M</title></rect>
+<rect x="199.1" y="160.0" width="15.2" height="200.0" rx="2" fill="#79c0ff"><title>week of 31 Aug: 1.7B</title></rect>
+<rect x="218.3" y="337.1" width="15.2" height="22.9" rx="2" fill="#79c0ff"><title>week of 07 Sep: 197.3M</title></rect>
+<rect x="237.5" y="266.7" width="15.2" height="93.3" rx="2" fill="#79c0ff"><title>week of 14 Sep: 804.0M</title></rect>
+<rect x="256.8" y="284.5" width="15.2" height="75.5" rx="2" fill="#79c0ff"><title>week of 21 Sep: 650.5M</title></rect>
+<rect x="276.0" y="340.3" width="15.2" height="19.7" rx="2" fill="#79c0ff"><title>week of 28 Sep: 169.7M</title></rect>
+<rect x="295.2" y="339.0" width="15.2" height="21.0" rx="2" fill="#79c0ff"><title>week of 05 Oct: 181.3M</title></rect>
+<rect x="314.5" y="310.8" width="15.2" height="49.2" rx="2" fill="#79c0ff"><title>week of 12 Oct: 423.7M</title></rect>
+<rect x="333.7" y="346.9" width="15.2" height="13.1" rx="2" fill="#79c0ff"><title>week of 19 Oct: 113.0M</title></rect>
+<rect x="352.9" y="331.6" width="15.2" height="28.4" rx="2" fill="#79c0ff"><title>week of 26 Oct: 245.0M</title></rect>
+<rect x="372.2" y="292.3" width="15.2" height="67.7" rx="2" fill="#79c0ff"><title>week of 02 Nov: 583.6M</title></rect>
+<rect x="391.4" y="291.1" width="15.2" height="68.9" rx="2" fill="#79c0ff"><title>week of 09 Nov: 593.9M</title></rect>
+<rect x="410.6" y="342.7" width="15.2" height="17.3" rx="2" fill="#79c0ff"><title>week of 16 Nov: 148.7M</title></rect>
+<rect x="429.8" y="329.4" width="15.2" height="30.6" rx="2" fill="#79c0ff"><title>week of 23 Nov: 264.0M</title></rect>
+<rect x="449.1" y="329.1" width="15.2" height="30.9" rx="2" fill="#79c0ff"><title>week of 30 Nov: 266.2M</title></rect>
+<rect x="468.3" y="318.7" width="15.2" height="41.3" rx="2" fill="#79c0ff"><title>week of 07 Dec: 356.1M</title></rect>
+<rect x="487.5" y="330.3" width="15.2" height="29.7" rx="2" fill="#79c0ff"><title>week of 14 Dec: 255.9M</title></rect>
+<rect x="506.8" y="358.0" width="15.2" height="2.0" rx="2" fill="#79c0ff" opacity="0.45"><title>week of 21 Dec: 5.0M</title></rect>
+<text x="24.0" y="380.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">29 Jun</text>
+<text x="524.0" y="380.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">this week</text>
+<text x="570.0" y="146.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="12" font-weight="400" fill="#8b949e" text-anchor="start">tools</text>
+<text x="570.0" y="170.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#c9d1d9" text-anchor="start">Claude Code</text>
+<text x="856.0" y="170.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="end">96%</text>
+<rect x="570" y="176" width="286" height="4" rx="2" fill="#161b22"/>
+<rect x="570" y="176" width="275.4" height="4" rx="2" fill="#7ee787"/>
+<text x="570.0" y="200.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#c9d1d9" text-anchor="start">Codex</text>
+<text x="856.0" y="200.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="end">4%</text>
+<rect x="570" y="206" width="286" height="4" rx="2" fill="#161b22"/>
+<rect x="570" y="206" width="10.6" height="4" rx="2" fill="#7ee787"/>
+<text x="570.0" y="236.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="12" font-weight="400" fill="#8b949e" text-anchor="start">top models</text>
+<text x="570.0" y="258.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="400" fill="#c9d1d9" text-anchor="start">claude-opus-5-5</text>
+<text x="856.0" y="258.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="end">3.3B</text>
+<text x="570.0" y="280.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="400" fill="#c9d1d9" text-anchor="start">claude-opus-4-8</text>
+<text x="856.0" y="280.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="end">2.2B</text>
+<text x="570.0" y="302.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="400" fill="#c9d1d9" text-anchor="start">claude-sonnet-5</text>
+<text x="856.0" y="302.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="end">2.1B</text>
+<text x="570.0" y="324.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="400" fill="#c9d1d9" text-anchor="start">claude-opus-5</text>
+<text x="856.0" y="324.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="end">675.1M</text>
+<text x="570.0" y="346.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="400" fill="#c9d1d9" text-anchor="start">gpt-6.1-sol</text>
+<text x="856.0" y="346.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="end">296.3M</text>
+<text x="856.0" y="38.0" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">updated 21 Dec 2026</text>
+</svg>
