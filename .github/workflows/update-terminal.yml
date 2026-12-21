@@ -1,16 +1,29 @@
-name: Update terminal profile
+name: Daily profile refresh
+
+# Every day: refresh stats, terminal.svg and the two stat cards, commit them as
+# YourNeelsOG on a branch, open a PR and merge it. The commit is authored with the
+# account's noreply email so it counts on the contribution graph (bot-authored
+# commits do not).
 
 on:
   schedule:
-    - cron: "0 6 * * *"  # daily at 06:00 UTC
+    - cron: "0 6 * * *"  # daily at 06:00 UTC (12:00 in Bangladesh)
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-profile-refresh
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      # Optional STATS_TOKEN (read-only PAT) adds private repos to the cards.
+      GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -19,22 +32,34 @@ jobs:
           python-version: "3.12"
 
       - name: Refresh stats from GitHub API
-        env:
-          # Built-in per-run token: never expires, and the query only needs public data.
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/fetch_stats.py
 
       - name: Regenerate terminal.svg
         run: python3 scripts/generate_terminal.py
 
-      - name: Commit if changed
+      - name: Regenerate stat cards
+        run: python3 scripts/generate_cards.py
+
+      - name: Stamp today's date
+        run: date -u +%F > config/last-refresh.txt
+
+      - name: Open and merge the daily PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- config/profile.json assets/terminal.svg; then
-            echo "No changes, skipping commit"
-          else
-            git add config/profile.json assets/terminal.svg
-            git commit -m "chore: refresh terminal profile stats"
-            git push
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "Nothing changed today (already refreshed), skipping"
+            exit 0
           fi
+          day=$(date -u +%F)
+          branch="bot/daily-refresh-$day-$GITHUB_RUN_ID"
+          git config user.name "YourNeelsOG"
+          git config user.email "292211738+YourNeelsOG@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A config assets
+          git commit -m "chore: daily profile refresh ($day)"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore: daily profile refresh ($day)" \
+            --body "Automated daily refresh of profile stats, terminal.svg and stat cards."
+          gh pr merge "$branch" --rebase --delete-branch

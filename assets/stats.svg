@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="190" viewBox="0 0 440 190" role="img" aria-label="gh stats">
+<style>
+.t{font:600 15px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:#7ee787}
+.l{font:400 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:#8b949e}
+.v{font:600 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:#c9d1d9}
+.n{font:600 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:#79c0ff}
+</style>
+<rect x="0.5" y="0.5" width="439" height="189" rx="8" fill="#0d1117" stroke="#30363d"/>
+<text x="22" y="34" class="t">$ gh stats</text>
+<text x="22" y="70" class="l">Stars earned</text>
+<text x="418" y="70" class="n" text-anchor="end">12</text>
+<text x="22" y="95" class="l">Commits (last year)</text>
+<text x="418" y="95" class="n" text-anchor="end">2,507</text>
+<text x="22" y="120" class="l">Pull requests</text>
+<text x="418" y="120" class="n" text-anchor="end">388</text>
+<text x="22" y="145" class="l">Issues</text>
+<text x="418" y="145" class="n" text-anchor="end">28</text>
+<text x="22" y="170" class="l">Contributed to</text>
+<text x="418" y="170" class="n" text-anchor="end">16</text>
+</svg>

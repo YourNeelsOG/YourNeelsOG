@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="190" viewBox="0 0 440 190" role="img" aria-label="top languages">
+<style>
+.t{font:600 15px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:#7ee787}
+.l{font:400 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:#8b949e}
+.v{font:600 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:#c9d1d9}
+.n{font:600 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:#79c0ff}
+</style>
+<rect x="0.5" y="0.5" width="439" height="189" rx="8" fill="#0d1117" stroke="#30363d"/>
+<text x="22" y="34" class="t">$ top languages</text>
+<clipPath id="bar"><rect x="22" y="56" width="396" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">
+<rect x="22.00" y="56" width="253.88" height="10" fill="#3572A5"/>
+<rect x="275.38" y="56" width="65.00" height="10" fill="#f34b7d"/>
+<rect x="339.88" y="56" width="35.45" height="10" fill="#3178c6"/>
+<rect x="374.83" y="56" width="23.18" height="10" fill="#f1e05a"/>
+<rect x="397.51" y="56" width="16.49" height="10" fill="#dea584"/>
+<rect x="413.50" y="56" width="5.00" height="10" fill="#89e051"/>
+</g>
+<circle cx="27" cy="96" r="5" fill="#3572A5"/>
+<text x="38" y="100" class="v">Python <tspan class="l">64.0%</tspan></text>
+<circle cx="225" cy="96" r="5" fill="#f34b7d"/>
+<text x="236" y="100" class="v">C++ <tspan class="l">16.3%</tspan></text>
+<circle cx="27" cy="124" r="5" fill="#3178c6"/>
+<text x="38" y="128" class="v">TypeScript <tspan class="l">8.8%</tspan></text>
+<circle cx="225" cy="124" r="5" fill="#f1e05a"/>
+<text x="236" y="128" class="v">JavaScript <tspan class="l">5.7%</tspan></text>
+<circle cx="27" cy="152" r="5" fill="#dea584"/>
+<text x="38" y="156" class="v">Rust <tspan class="l">4.0%</tspan></text>
+<circle cx="225" cy="152" r="5" fill="#89e051"/>
+<text x="236" y="156" class="v">Shell <tspan class="l">1.1%</tspan></text>
+</svg>
