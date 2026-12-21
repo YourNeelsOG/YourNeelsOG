@@ -1,14 +1,15 @@
 # AI usage card
 
-Each computer runs `collect.py` once a day. It reads Claude Code and Codex logs and uploads
+Each computer runs `collect.py` once a day. It reads Claude, Grok and Codex logs and uploads
 `machines/<name>.json` to the `usage-data` branch. The daily profile workflow adds all machines
 together and draws `assets/ai-usage.svg`.
 
 Only dates, tool names, model names and token counts leave a computer. No prompts, code, file
 paths, project names or session ids. Model names that are not plain names become `other`.
 
-Claude Code deletes old transcripts, so each upload keeps the larger count of every day it
-already stored, and old days also come from Claude Code's `stats-cache.json`.
+Old transcripts can disappear, so each upload keeps the larger count of every day it
+already stored, and old days also come from each install's `stats-cache.json` when that file
+is present.
 
 ## Set up a computer
 

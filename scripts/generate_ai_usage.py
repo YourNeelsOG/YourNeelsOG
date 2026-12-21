@@ -13,6 +13,9 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from svg_style import FONT, font_face_css
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "profile.json"
 OUT = ROOT / "assets" / "ai-usage.svg"
@@ -21,8 +24,7 @@ RATES_URL = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices
 W, H = 880, 400
 WEEKS = 26
 TOP_MODELS = 5
-TOOL_LABELS = {"claude": "Claude Code", "codex": "Codex"}
-FONT = "'JetBrains Mono','Fira Code',Consolas,monospace"
+TOOL_LABELS = {"claude": "Claude", "codex": "Codex", "grok": "Grok"}
 
 
 def load_days(folder):
@@ -32,6 +34,12 @@ def load_days(folder):
         doc = json.loads(path.read_text())
         for day, models in doc["days"].items():
             for key, values in models.items():
+                tool, model = key.split("/", 1)
+                if tool == "claude-proxy":
+                    tool = "claude"
+                if "grok" in model.lower():
+                    tool = "grok"
+                key = f"{tool}/{model}"
                 row = days.setdefault(day, {}).setdefault(key, [0] * len(values))
                 for i, v in enumerate(values):
                     row[i] += v
@@ -100,11 +108,12 @@ def render(days, rates, c, today):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         f'aria-label="AI usage since {first:%d %b %Y}: {fmt_tokens(total_tokens)} tokens, '
         f'{fmt_cost(total_cost)} API-equivalent, {active} active days">',
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="{c["background"]}" stroke="{c["border"]}"/>',
-        text(24, 38, f"$ ai usage --since {first:%d-%b-%Y}".lower(), 15, c["prompt"], weight=600),
+        f'<style>{font_face_css()}</style>',
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{c["background"]}" stroke="{c["border"]}"/>',
+        text(24, 38, f"AI Usage - Since {first:%d %b %Y}", 15, c["prompt"], weight=600),
     ]
 
-    stats = [(fmt_tokens(total_tokens), "tokens"), (fmt_cost(total_cost), "API-equivalent"), (str(active), "active days")]
+    stats = [(fmt_tokens(total_tokens), "Tokens"), (fmt_cost(total_cost), "API-equivalent"), (str(active), "Active days")]
     for i, (value, label) in enumerate(stats):
         x = 24 + i * 170
         parts.append(text(x, 86, value, 28, c["accent"], weight=700))
@@ -116,7 +125,7 @@ def render(days, rates, c, today):
     x0, base, cw, ch = 24, H - 40, 500, H - 200
     peak = max([weeks.get(w, 0) for w in span] + [1])
     slot = cw / WEEKS
-    parts.append(text(x0, 146, "tokens per week", 12, c["text_secondary"]))
+    parts.append(text(x0, 146, "Tokens per week", 12, c["text_secondary"]))
     parts.append(f'<line x1="{x0}" y1="{base + 0.5}" x2="{x0 + cw}" y2="{base + 0.5}" stroke="{c["border"]}"/>')
     for i, monday in enumerate(span):
         n = weeks.get(monday, 0)
@@ -125,29 +134,29 @@ def render(days, rates, c, today):
         h = max(2, ch * n / peak)
         opacity = ' opacity="0.45"' if monday == this_monday else ""
         parts.append(f'<rect x="{x0 + i * slot + 2:.1f}" y="{base - h:.1f}" width="{slot - 4:.1f}" height="{h:.1f}" '
-                     f'rx="2" fill="{c["accent"]}"{opacity}><title>week of {monday:%d %b}: {fmt_tokens(n)}</title></rect>')
+                     f'fill="{c["accent"]}"{opacity}><title>week of {monday:%d %b}: {fmt_tokens(n)}</title></rect>')
     parts.append(text(x0, base + 20, f"{span[0]:%d %b}", 11, c["text_secondary"]))
-    parts.append(text(x0 + cw, base + 20, "this week", 11, c["text_secondary"], "end"))
+    parts.append(text(x0 + cw, base + 20, "This week", 11, c["text_secondary"], "end"))
 
     # Right column: tool split, then top models.
     rx, rr = 570, W - 24
-    parts.append(text(rx, 146, "tools", 12, c["text_secondary"]))
+    parts.append(text(rx, 146, "Tools", 12, c["text_secondary"]))
     y = 170
     for tool, n in sorted(tools.items(), key=lambda kv: -kv[1])[:3]:
         share = n / total_tokens if total_tokens else 0
         parts.append(text(rx, y, TOOL_LABELS.get(tool, tool), 13, c["text_primary"], weight=600))
         parts.append(text(rr, y, f"{share * 100:.0f}%", 13, c["accent"], "end", 600))
-        parts.append(f'<rect x="{rx}" y="{y + 6}" width="{rr - rx}" height="4" rx="2" fill="{c["window_chrome"]}"/>')
-        parts.append(f'<rect x="{rx}" y="{y + 6}" width="{(rr - rx) * share:.1f}" height="4" rx="2" fill="{c["prompt"]}"/>')
+        parts.append(f'<rect x="{rx}" y="{y + 6}" width="{rr - rx}" height="4" fill="{c["window_chrome"]}"/>')
+        parts.append(f'<rect x="{rx}" y="{y + 6}" width="{(rr - rx) * share:.1f}" height="4" fill="{c["prompt"]}"/>')
         y += 30
     y += 6
-    parts.append(text(rx, y, "top models", 12, c["text_secondary"]))
+    parts.append(text(rx, y, "Top models", 12, c["text_secondary"]))
     for model, n in sorted(models.items(), key=lambda kv: -kv[1])[:TOP_MODELS]:
         y += 22
         parts.append(text(rx, y, model[:26], 13, c["text_primary"]))
         parts.append(text(rr, y, fmt_tokens(n), 13, c["accent"], "end", 600))
 
-    parts.append(text(W - 24, 38, f"updated {today:%d %b %Y}", 11, c["text_secondary"], "end"))
+    parts.append(text(W - 24, 38, f"Updated {today:%d %b %Y}", 11, c["text_secondary"], "end"))
     parts.append("</svg>\n")
     return "\n".join(parts)
 
@@ -160,7 +169,7 @@ def main():
         print("no usage data yet, keeping the old card")
         return
     cfg = json.loads(CONFIG_PATH.read_text())
-    OUT.write_text(render(days, load_rates(), cfg["colors"], date.today()))
+    OUT.write_text(render(days, load_rates(), cfg["colors"], date.today()), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}")
 
 

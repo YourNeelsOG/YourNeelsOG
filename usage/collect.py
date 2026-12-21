@@ -2,7 +2,7 @@
 """Collects this computer's daily AI token usage and uploads it to the profile repo.
 
 Run once a day on every computer you use AI on, each with its own --machine name.
-It reads Claude Code and Codex logs, keeps only day, tool, model and token counts,
+It reads Claude, Grok and Codex logs, keeps only day, tool, model and token counts,
 and stores them as machines/<name>.json on the usage-data branch. The daily profile
 workflow adds all machines together and draws assets/ai-usage.svg.
 
@@ -27,8 +27,10 @@ from pathlib import Path
 REPO = "YourNeelsOG/YourNeelsOG"
 BRANCH = "usage-data"
 HOME = Path.home()
-CLAUDE_DIRS = [HOME / ".claude"]
+CLAUDE_DIRS = [HOME / ".claude", HOME / ".claude-proxy"]
 CODEX_DIRS = [HOME / ".codex" / "sessions", HOME / ".codex" / "archived_sessions"]
+GROK_DIR = HOME / ".grok" / "sessions"
+CURSOR_CACHE_DIR = HOME / ".t3" / "userdata"
 
 # Token fields stored per row, in this order.
 FIELDS = ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h")
@@ -65,46 +67,64 @@ def add(rows, day, tool, model, values):
         row[i] += max(0, int(v or 0))
 
 
+def tool_for(model, default):
+    return "grok" if isinstance(model, str) and "grok" in model.lower() else default
+
+
+def normalize(days):
+    # Fold older split rows into the public tool names.
+    out = {}
+    for day, models in (days or {}).items():
+        for key, values in models.items():
+            tool, model = key.split("/", 1)
+            if tool == "claude-proxy":
+                tool = "claude"
+            add(out, day, tool_for(model, tool), model, values)
+    return out
+
+
 def claude_rows(rows, since):
     # A reply is written several times while it streams: keep the largest copy per message id.
-    replies = {}
-    for path in recent_files([d / "projects" for d in CLAUDE_DIRS], since):
-        try:
-            lines = path.open(encoding="utf-8", errors="ignore")
-        except OSError:
-            continue
-        with lines:
-            for line in lines:
-                if '"usage"' not in line:
-                    continue
-                try:
-                    entry = json.loads(line)
-                except ValueError:
-                    continue
-                msg = entry.get("message")
-                if entry.get("type") != "assistant" or not isinstance(msg, dict):
-                    continue
-                usage, model = msg.get("usage"), msg.get("model")
-                key = msg.get("id") or entry.get("requestId")
-                if not isinstance(usage, dict) or not key or model in SKIP_MODELS or not entry.get("timestamp"):
-                    continue
-                split = usage.get("cache_creation") or {}
-                write_1h = split.get("ephemeral_1h_input_tokens") or 0
-                write_all = usage.get("cache_creation_input_tokens") or 0
-                values = [
-                    usage.get("input_tokens") or 0,
-                    usage.get("output_tokens") or 0,
-                    usage.get("cache_read_input_tokens") or 0,
-                    max(0, write_all - write_1h),
-                    write_1h,
-                ]
-                held = replies.get(key)
-                if held:
-                    held[2] = [max(a, b) for a, b in zip(held[2], values)]
-                else:
-                    replies[key] = [local_day(entry["timestamp"]), model, values]
-    for day, model, values in replies.values():
-        add(rows, day, "claude", model, values)
+    # Extra local Claude installs count as Claude, except Grok model rows.
+    for folder in CLAUDE_DIRS:
+        replies = {}
+        for path in recent_files([folder / "projects"], since):
+            try:
+                lines = path.open(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            with lines:
+                for line in lines:
+                    if '"usage"' not in line:
+                        continue
+                    try:
+                        entry = json.loads(line)
+                    except ValueError:
+                        continue
+                    msg = entry.get("message")
+                    if entry.get("type") != "assistant" or not isinstance(msg, dict):
+                        continue
+                    usage, model = msg.get("usage"), msg.get("model")
+                    key = msg.get("id") or entry.get("requestId")
+                    if not isinstance(usage, dict) or not key or model in SKIP_MODELS or not entry.get("timestamp"):
+                        continue
+                    split = usage.get("cache_creation") or {}
+                    write_1h = split.get("ephemeral_1h_input_tokens") or 0
+                    write_all = usage.get("cache_creation_input_tokens") or 0
+                    values = [
+                        usage.get("input_tokens") or 0,
+                        usage.get("output_tokens") or 0,
+                        usage.get("cache_read_input_tokens") or 0,
+                        max(0, write_all - write_1h),
+                        write_1h,
+                    ]
+                    held = replies.get(key)
+                    if held:
+                        held[2] = [max(a, b) for a, b in zip(held[2], values)]
+                    else:
+                        replies[key] = [local_day(entry["timestamp"]), model, values]
+        for day, model, values in replies.values():
+            add(rows, day, tool_for(model, "claude"), model, values)
 
 
 def claude_stats_rows():
@@ -112,6 +132,7 @@ def claude_stats_rows():
 
     Each day gives one total per model; it is split into token types in the same
     proportions as that model's lifetime breakdown, so it can be priced.
+    Extra local Claude installs use the same file under their own folder when it exists.
     """
     rows = {}
     for folder in CLAUDE_DIRS:
@@ -131,7 +152,7 @@ def claude_stats_rows():
                 if model in SKIP_MODELS or not isinstance(tokens, int) or tokens <= 0:
                     continue
                 shares = mix.get(model, [0, 0, 0, 1, 0])
-                add(rows, entry["date"], "claude", model, [round(tokens * s) for s in shares])
+                add(rows, entry["date"], tool_for(model, "claude"), model, [round(tokens * s) for s in shares])
     return rows
 
 
@@ -174,6 +195,73 @@ def codex_rows(rows, since):
                     delta.get("cache_write_input_tokens", 0),
                     0,
                 ])
+
+
+def grok_values(usage):
+    cached = usage.get("cachedReadTokens") or 0
+    return [
+        max(0, (usage.get("inputTokens") or 0) - cached),
+        usage.get("outputTokens") or 0,
+        cached,
+        usage.get("cacheCreationTokens") or 0,
+        0,
+    ]
+
+
+def grok_rows(rows, since):
+    if not GROK_DIR.is_dir():
+        return
+    for path in GROK_DIR.rglob("usage.json"):
+        try:
+            if path.stat().st_mtime < since:
+                continue
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        turns = doc.get("turns") or []
+        if not turns:
+            session = doc.get("session") or {}
+            ended = doc.get("updatedAt")
+            if ended:
+                add(rows, local_day(ended), "grok", session.get("primaryModelId") or "unknown", grok_values(session))
+            continue
+        for turn in turns:
+            ended = turn.get("endedAt") or doc.get("updatedAt")
+            if not ended:
+                continue
+            day = local_day(ended)
+            models = turn.get("modelUsage") or {}
+            if models:
+                for model, usage in models.items():
+                    add(rows, day, "grok", model, grok_values(usage))
+            else:
+                add(rows, day, "grok", turn.get("primaryModelId") or "unknown", grok_values(turn))
+
+
+def cursor_rows(rows, since):
+    # Local account cache: [ms, model, ..., input, cache_read, cache_write, output, cost, id]
+    files = sorted(CURSOR_CACHE_DIR.glob("usage-cursor-account-cache-v*.json")) if CURSOR_CACHE_DIR.is_dir() else []
+    if not files:
+        return
+    try:
+        doc = json.loads(files[-1].read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    strings = doc.get("strings") or []
+    for account in (doc.get("accounts") or {}).values():
+        for rec in account.get("records") or []:
+            if not isinstance(rec, list) or len(rec) < 7:
+                continue
+            ts, model_i = rec[0], rec[1]
+            if not isinstance(ts, (int, float)):
+                continue
+            if since and ts / 1000 < since:
+                continue
+            model = strings[model_i] if isinstance(model_i, int) and 0 <= model_i < len(strings) else "other"
+            if "grok" not in str(model).lower():
+                continue
+            day = datetime.fromtimestamp(ts / 1000).astimezone().date().isoformat()
+            add(rows, day, "grok", model, [rec[3], rec[6], rec[4], rec[5], 0])
 
 
 def merge(*sources):
@@ -237,8 +325,10 @@ def main():
 
     live = {}
     claude_rows(live, since)
+    grok_rows(live, since)
+    cursor_rows(live, since)
     codex_rows(live, since)
-    days = merge((stored or {}).get("days", {}), claude_stats_rows(), live)
+    days = merge(normalize((stored or {}).get("days", {})), claude_stats_rows(), live)
     doc = {"version": 1, "machine": args.machine, "fields": list(FIELDS), "days": days}
     text = json.dumps(doc, indent=1, sort_keys=True) + "\n"
 

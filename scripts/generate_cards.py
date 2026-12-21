@@ -12,6 +12,9 @@ import urllib.request
 from html import escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from svg_style import FONT, font_face_css
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "profile.json"
 ASSETS = ROOT / "assets"
@@ -63,13 +66,14 @@ def fetch(login, token):
 def frame(title, body, c):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(title)}">
 <style>
-.t{{font:600 15px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:{c['prompt']}}}
-.l{{font:400 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:{c['text_secondary']}}}
-.v{{font:600 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:{c['text_primary']}}}
-.n{{font:600 13px 'JetBrains Mono','Fira Code',Consolas,monospace;fill:{c['accent']}}}
+{font_face_css()}
+.t{{font:600 15px {FONT};fill:{c['prompt']}}}
+.l{{font:400 13px {FONT};fill:{c['text_secondary']}}}
+.v{{font:600 13px {FONT};fill:{c['text_primary']}}}
+.n{{font:600 13px {FONT};fill:{c['accent']}}}
 </style>
-<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="{c['background']}" stroke="{c['border']}"/>
-<text x="22" y="34" class="t">$ {escape(title)}</text>
+<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{c['background']}" stroke="{c['border']}"/>
+<text x="22" y="34" class="t">{escape(title)}</text>
 {body}
 </svg>
 """
@@ -90,7 +94,7 @@ def stats_card(user, c):
         y = 70 + i * 25
         lines.append(f'<text x="22" y="{y}" class="l">{escape(label)}</text>')
         lines.append(f'<text x="{W - 22}" y="{y}" class="n" text-anchor="end">{value:,}</text>')
-    return frame("gh stats", "\n".join(lines), c)
+    return frame("GitHub Stats", "\n".join(lines), c)
 
 
 def langs_card(user, c):
@@ -105,7 +109,7 @@ def langs_card(user, c):
     total = sum(size for _, (size, _) in top) or 1
 
     bar_w = W - 44
-    parts = ['<clipPath id="bar"><rect x="22" y="56" width="%d" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">' % bar_w]
+    parts = ['<clipPath id="bar"><rect x="22" y="56" width="%d" height="10"/></clipPath><g clip-path="url(#bar)">' % bar_w]
     x = 22.0
     for _, (size, color) in top:
         w = bar_w * size / total
@@ -117,9 +121,9 @@ def langs_card(user, c):
         col, row = i % 2, i // 2
         lx, ly = 22 + col * (W - 44) // 2, 100 + row * 28
         pct = 100 * size / total
-        parts.append(f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{color}"/>')
+        parts.append(f'<rect x="{lx}" y="{ly - 9}" width="10" height="10" fill="{color}"/>')
         parts.append(f'<text x="{lx + 16}" y="{ly}" class="v">{escape(name)} <tspan class="l">{pct:.1f}%</tspan></text>')
-    return frame("top languages", "\n".join(parts), c)
+    return frame("Top Languages", "\n".join(parts), c)
 
 
 def main():
@@ -131,8 +135,8 @@ def main():
     cfg = json.loads(CONFIG_PATH.read_text())
     user = fetch(cfg["username"], token)
     colors = cfg["colors"]
-    (ASSETS / "stats.svg").write_text(stats_card(user, colors))
-    (ASSETS / "top-langs.svg").write_text(langs_card(user, colors))
+    (ASSETS / "stats.svg").write_text(stats_card(user, colors), encoding="utf-8")
+    (ASSETS / "top-langs.svg").write_text(langs_card(user, colors), encoding="utf-8")
     print("wrote assets/stats.svg and assets/top-langs.svg")
 
 

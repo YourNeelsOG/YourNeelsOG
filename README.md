@@ -1,4 +1,4 @@
-<h1 align="center">Hi, I'm Neel 👋!</h1>
+<h1 align="center">Hi, I'm Neel</h1>
 
 <p align="center">
   <img
@@ -13,34 +13,32 @@ Full-stack developer from Bangladesh and Computer Technology student. I ship pro
 </p>
 
 <p align="center">
-  <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="30px">
   <img src="https://komarev.com/ghpvc/?username=YourNeelsOG&label=Profile%20views&color=0e75b6&style=flat" alt="YourNeelsOG" />
-  <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="30px">
 </p>
 
 <br>
 
 <h2 align="center">What I'm Doing Now</h2>
 
-🏫 **Full-stack engineer on an EdTech learning platform.** About 860 commits and 150+ merged PRs across the four parts of the product: a FastAPI backend, a Next.js admin panel, the student web app and the public storefront.
+**Full-stack engineer on an EdTech learning platform.** About 860 commits and 150+ merged PRs across the four parts of the product: a FastAPI backend, a Next.js admin panel, the student web app and the public storefront.
 
-🚀 **Co-building a startup.** Early days, small team, more to share soon.
+**Co-building a startup.** Early days, small team, more to share soon.
 
-🛠️ **Open source and self-hosting.** Rust, Go and Python tools for servers, seedboxes and automation, plus fixes sent upstream.
+**Open source and self-hosting.** Rust, Go and Python tools for servers, seedboxes and automation, plus fixes sent upstream.
 
 <br>
 
 <h2 align="center">Things I've Built and Shipped</h2>
 
-✔ **Form builder:** fully replaced Google Forms in-house, with more features and full control of the data
+**Form builder:** fully replaced Google Forms in-house, with more features and full control of the data
 
-✔ **Secure eBook reader:** protects paid books from piracy, so content keeps its value
+**Secure eBook reader:** protects paid books from piracy, so content keeps its value
 
-✔ **Activity feed:** keeps students engaged and informed without the team chasing them by hand
+**Activity feed:** keeps students engaged and informed without the team chasing them by hand
 
-✔ **Live classes:** lets instructors run classes in one click and keeps them closed to unauthorized users
+**Live classes:** lets instructors run classes in one click and keeps them closed to unauthorized users
 
-✔ **Platform hardening:** closed data-exposure paths and cut load times, so the platform stays secure and fast as it scales
+**Platform hardening:** closed data-exposure paths and cut load times, so the platform stays secure and fast as it scales
 
 <br>
 
@@ -107,7 +105,7 @@ Full-stack developer from Bangladesh and Computer Technology student. I ship pro
 </p>
 
 
-## 📊 GitHub Stats
+## GitHub Stats
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=YourNeelsOG&theme=dark&hide_border=true" alt="Streak Stats" />
@@ -117,10 +115,10 @@ Full-stack developer from Bangladesh and Computer Technology student. I ship pro
   <img src="./assets/top-langs.svg" alt="Top Languages" height="150" />
 </p>
 
-## 🤖 AI usage
+## AI Usage
 
 <p align="center">
   <img src="./assets/ai-usage.svg" width="880" alt="AI usage on my home and office computers: total tokens, API-equivalent cost, active days, tokens per week, tool split and top models." />
 </p>
 
-<p align="center"><sub>Claude Code and Codex on my home and office computers, added up every day. Costs are API-equivalent list prices, not what I paid.</sub></p>
+<p align="center"><sub>Claude, Grok and Codex on my home and office computers, added up every day. Costs are API-equivalent list prices, not what I paid.</sub></p>
